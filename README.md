@@ -1,33 +1,44 @@
-# 🛒 Mini E-commerce
+# SHOP.CO
 
-Bu loyiha kichik o‘lchamdagi **e-commerce (online do‘kon)** sayt bo‘lib, unda foydalanuvchilar mahsulotlarni ko‘rishlari va ularni **wishlist** ga qo‘shishlari mumkin. Har doim **eng yaxshi narxlar** taqdim etiladi 💸
+A storefront for a small online shop. Customers browse products, view details,
+and sign in through the shop's admin dashboard to access their profile.
 
-## ✨ Xususiyatlar
+## Features
 
-- 📝 Mahsulotlar ro‘yxatini ko‘rish
-- 💖 Mahsulotlarni **wishlist** ga qo‘shish
-- ⚡ Tez va zamonaviy UI/UX
-- 📱 Responsive dizayn
+- **Home** — hero promo, brand board, and the latest arrivals.
+- **Catalog** — product grid with sorting by latest, price high-to-low, and
+  price low-to-high, plus a "see more" loader for paging.
+- **Product detail** — image gallery, title, price with discount, description,
+  color and size pickers, and stock info.
+- **Cart** — page scaffold and cart action in the header.
+- **Authentication** — login starts in the dashboard and returns through a
+  verification page that stores the session. Signed-in users get a profile
+  page; guests see a login button.
+- **Profile** — account details, role, address, and status.
+- **Protected access** — `/profile` requires a session; unauthenticated visits
+  are redirected home. Expired sessions are cleared automatically.
 
-## 🛠 Ishlatilgan texnologiyalar
+## Pages
 
-- [Next.js](https://nextjs.org/)
-- [React.js](https://react.dev/)
-- [TailwindCSS](https://tailwindcss.com/)
-- [Redux](https://redux.js.org/)
-- [TanStack Query](https://tanstack.com/query/latest)
-- [Axios](https://axios-http.com/)
-- [Lucide Icons](https://lucide.dev/)
+| Route | Purpose |
+| --- | --- |
+| `/` | Landing page with hero and new arrivals |
+| `/product` | Sortable, paginated catalog |
+| `/product/[id]` | Single product details |
+| `/cart` | Shopping cart |
+| `/profile` | Signed-in account view |
+| `/verify` | Login callback that completes sign-in |
 
-## 🚀 O‘rnatish va ishga tushirish
+## Project layout
 
-```bash
-# Loyihani klonlash
-git clone https://github.com/kalgo4444/mini-ecommerce-production
+- `src/app` — pages, routes, and session handling
+- `src/shared/components` — reusable UI (header, hero, product cards, detail,
+  footer, buttons)
+- `src/shared/services` — product data fetching
+- `src/shared/assets` — images and logos
+- `src/types` — shared data shapes
 
-# Kerakli paketlarni o‘rnatish
-bun install
+## Status
 
-# Loyihani ishga tushirish
-bun dev
-```
+Storefront browsing and authentication are functional. Checkout and cart
+persistence are not implemented yet.
